@@ -61,7 +61,7 @@ function About() {
             className="text-blue-600 hover:underline"
           >
             Here
-          </a> is my CV.
+          </a> is my CV (opens in new tab).
         </p>
       </div>
     </div>
@@ -124,7 +124,7 @@ function Research() {
             >
               On Cartesian and Husserlian Methods for First Philosophy
             </a>{' '}
-            <span className="text-sm text-neutral-700">
+            <span className="text-lg text-neutral-700">
               (opens in new tab)
             </span>
           </li>
