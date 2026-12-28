@@ -5,6 +5,7 @@
 
 import { BrowserRouter, Routes, Route, NavLink, Navigate } from 'react-router-dom';
 import cvPdf from './Lucas CV.pdf';
+import cartesianHusserlianPdf from './On Cartesian and Husserlian Methods for First Philosophy.pdf';
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
@@ -72,6 +73,8 @@ function Research() {
     {
       title: 'Imposing vs. Finding Unity',
       url: 'https://philpapers.org/rec/RICIVF',
+      coauthors:
+        'Andrew Richmond, Jonathan G. Bowen, Kardelen Küçük, Varun Ravikumar, M. Yunus Şahin, and Michael L. Anderson',
       journal: 'Cognitive Neuroscience',
     },
     {
@@ -96,6 +99,11 @@ function Research() {
               >
                 {article.title}
               </a>
+              {article.coauthors && (
+                <p className="text-sm text-neutral-700 mt-0.5">
+                  (with {article.coauthors})
+                </p>
+              )}
               <p className="text-base text-neutral-700 mt-0.5">
                 <em className="italic">{article.journal}</em>
               </p>
@@ -105,12 +113,22 @@ function Research() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold mb-4 text-center">Works in Progress</h2>
-        <div className="border-t border-neutral-300 pt-5">
-          <p className="text-base text-neutral-700 italic">
-            Drafts and manuscripts coming soon.
-          </p>
-        </div>
+        <h2 className="text-2xl font-bold mb-4 text-center">Other Work</h2>
+        <ul className="space-y-5 border-t border-neutral-300 pt-5">
+          <li className="leading-snug">
+            <a
+              href={cartesianHusserlianPdf}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
+            >
+              On Cartesian and Husserlian Methods for First Philosophy
+            </a>{' '}
+            <span className="text-sm text-neutral-700">
+              (opens in new tab)
+            </span>
+          </li>
+        </ul>
       </section>
     </div>
   );
@@ -119,7 +137,7 @@ function Research() {
 function Teaching() {
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-center">Teaching Assistantship</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center">Teaching Assistantships</h2>
       <ul className="list-disc pl-6 space-y-3 text-lg leading-relaxed">
         <li><strong>2CT3 Critical Thinking</strong> (philosophy department), Fall 2023</li>
         <li><strong>1BB3 Argumentation</strong> (philosophy department), Winter 2024</li>
