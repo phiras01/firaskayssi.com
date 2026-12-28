@@ -68,12 +68,50 @@ function About() {
 }
 
 function Research() {
+  const articles = [
+    {
+      title: 'Imposing vs. Finding Unity',
+      url: 'https://philpapers.org/rec/RICIVF',
+      journal: 'Cognitive Neuroscience',
+    },
+    {
+      title: 'A Safe AGI Would Only Think About, Not Change, Its Values',
+      url: 'https://philpapers.org/rec/KAYASA',
+      journal: 'Canadian Journal of Practical Philosophy',
+    },
+  ];
+
   return (
-    <div className="text-center">
-      <h2 className="text-2xl font-bold mb-4">Research</h2>
-      <p className="leading-relaxed">
-        This section will soon be updated with my publications, manuscripts, and writing samples.
-      </p>
+    <div className="max-w-2xl mx-auto space-y-10">
+      <section>
+        <h2 className="text-2xl font-bold mb-4 text-center">Publications</h2>
+        <ul className="space-y-5 border-t border-neutral-300 pt-5">
+          {articles.map((article) => (
+            <li key={article.url} className="leading-snug">
+              <a
+                href={article.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-block text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
+              >
+                {article.title}
+              </a>
+              <p className="text-base text-neutral-700 mt-0.5">
+                <em className="italic">{article.journal}</em>
+              </p>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-bold mb-4 text-center">Works in Progress</h2>
+        <div className="border-t border-neutral-300 pt-5">
+          <p className="text-base text-neutral-700 italic">
+            Drafts and manuscripts coming soon.
+          </p>
+        </div>
+      </section>
     </div>
   );
 }
@@ -81,7 +119,7 @@ function Research() {
 function Teaching() {
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-center">Teaching Assistance Experience</h2>
+      <h2 className="text-2xl font-bold mb-6 text-center">Teaching Assistantship</h2>
       <ul className="list-disc pl-6 space-y-3 text-lg leading-relaxed">
         <li><strong>2CT3 Critical Thinking</strong> (philosophy department), Fall 2023</li>
         <li><strong>1BB3 Argumentation</strong> (philosophy department), Winter 2024</li>
