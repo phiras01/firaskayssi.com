@@ -40,7 +40,7 @@ function About() {
           I've previously worked at The/La Collaborative, a non-profit think tank focused on promoting the impact of social sciences, humanities, and arts education on social innovation.
         </p>
         <p className="leading-relaxed">
-          Outside of my work, I enjoy spending time with friends and family, exercising, leather crafting, playing video games, and playing my guitars.
+          Outside of my work, I enjoy spending time with friends and family, exercising, leather crafting, playing video games, and my guitars.
         </p>
       </div>
       <div className="w-[35%] text-right self-start flex flex-col items-end">
