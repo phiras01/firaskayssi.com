@@ -33,7 +33,7 @@ function About() {
           I am a Ph.D. candidate in Philosophy at York University in Toronto. I hold a Master's in Philosophy from McMaster University and a double major in Economics and Philosophy from Western University.
         </p>
         <p className="leading-relaxed mb-4">
-          My interests are in the philosophy of mind and artificial intelligence. I've done research in social cognition, phenomenology, AI value alignment and moral patiency, and I retain an ongoing interest in consciousness studies.
+          My interests are in the philosophy of mind most generally. I've done work in social cognition, phenomenology, and AI value alignment and I retain an ongoing interest in consciousness studies.
         </p>
         <p className="leading-relaxed mb-4">
           I've previously worked at The/La Collaborative, a non-profit think tank focused on promoting the impact of social sciences, humanities, and arts education on social innovation.
