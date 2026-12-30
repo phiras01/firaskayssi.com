@@ -29,7 +29,7 @@ function About() {
   return (
     <div className="flex justify-between items-start">
       <div className="w-[60%] pr-8">
-        <h2 className="text-2xl font-medium mb-4 font-avenir">About</h2>
+        <h2 className="text-2xl font-medium mb-4 font-avenir">About me</h2>
         <p className="leading-relaxed mb-4">
           I am a Ph.D. candidate in Philosophy at York University in Toronto. I hold a Master's in Philosophy from McMaster University and a double major in Economics and Philosophy from Western University.
         </p>
@@ -51,7 +51,7 @@ function About() {
           referrerPolicy="no-referrer"
         />
         <p className="leading-relaxed mb-2 text-[19px]">
-          Email: <a href="mailto:lfkayssi@yorku.ca" className="text-blue-600 hover:underline">lfkayssi@yorku.ca</a>
+          <a href="mailto:lfkayssi@yorku.ca" className="text-blue-600 hover:underline">lfkayssi@yorku.ca</a>
         </p>
         <p className="leading-relaxed text-[19px]">
           <a 
@@ -60,8 +60,8 @@ function About() {
             rel="noopener noreferrer"
             className="text-blue-600 hover:underline"
           >
-            Here
-          </a> is my CV (opens in new tab).
+            CV
+          </a> (opens in new tab)
         </p>
       </div>
     </div>
@@ -71,16 +71,18 @@ function About() {
 function Research() {
   const articles = [
     {
+      title: 'A Safe AGI Would Only Think About, Not Change, Its Values',
+      url: 'https://philpapers.org/rec/KAYASA',
+      year: '2026',
+      journal: 'Canadian Journal of Practical Philosophy',
+    },
+    {
       title: 'Imposing vs. Finding Unity',
       url: 'https://philpapers.org/rec/RICIVF',
+      year: '2025',
       coauthors:
         'Andrew Richmond, Jonathan G. Bowen, Kardelen Küçük, Varun Ravikumar, M. Yunus Şahin, and Michael L. Anderson',
       journal: 'Cognitive Neuroscience',
-    },
-    {
-      title: 'A Safe AGI Would Only Think About, Not Change, Its Values',
-      url: 'https://philpapers.org/rec/KAYASA',
-      journal: 'Canadian Journal of Practical Philosophy',
     },
   ];
 
@@ -96,30 +98,35 @@ function Research() {
     <div className="max-w-2xl mx-auto space-y-10">
       <section>
         <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Research Interests</h2>
-        <p className="leading-relaxed text-neutral-800 border-t border-neutral-300 pt-5">
+        <p className="leading-relaxed text-neutral-800">
           I'm generally interested in the philosophy of mind. Specifically, problems relating to other minds and social cognition. For my dissertation, I'm investigating whether there are any conditions under which other minds could be said to be perceived rather than inferred, which is the mainstream view.
         </p>
       </section>
 
       <section>
         <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Publications</h2>
-        <ul className="space-y-5 border-t border-neutral-300 pt-5">
+        <ul className="divide-y divide-neutral-300/75">
           {articles.map((article) => (
-            <li key={article.url} className="leading-snug">
-              <a
-                href={article.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-block font-lora text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
-              >
-                {article.title}
-              </a>
+            <li key={article.url} className="py-5 first:pt-0 last:pb-0 leading-snug">
+              <div className="flex items-baseline justify-between gap-6">
+                <a
+                  href={article.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="font-lora text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
+                >
+                  {article.title}
+                </a>
+                <span className="shrink-0 text-[16px] text-neutral-600 tabular-nums">
+                  {article.year}
+                </span>
+              </div>
               {article.coauthors && (
-                <p className="text-[15px] text-neutral-700 mt-0.5">
-                  (with {article.coauthors})
+                <p className="text-[15px] text-neutral-700 mt-1">
+                  With {article.coauthors}
                 </p>
               )}
-              <p className="text-[17px] text-neutral-700 mt-0.5">
+              <p className="text-[17px] text-neutral-700 mt-1">
                 <em className="italic">{article.journal}</em>
               </p>
             </li>
@@ -129,9 +136,9 @@ function Research() {
 
       <section>
         <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Other Work</h2>
-        <ul className="space-y-5 border-t border-neutral-300 pt-5">
+        <ul className="divide-y divide-neutral-300/75">
           {otherWork.map((work) => (
-            <li key={work.url} className="leading-snug">
+            <li key={work.url} className="py-5 first:pt-0 last:pb-0 leading-snug">
               <a
                 href={work.url}
                 target="_blank"
