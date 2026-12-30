@@ -1,7 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,400..700;1,400..700&family=Lora:ital,wght@0,400..700;1,400..700&display=swap');
 @import "tailwindcss";
 
 @theme {
+  --font-figtree: "Figtree", sans-serif;
   --font-lora: "Lora", serif;
-  --font-avenir: "Avenir", serif;
+  --font-avenir: "Avenir", "Avenir Next", "Figtree", sans-serif;
+}
+
+body {
+  background-color: #f6f4ef;
 }

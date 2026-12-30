@@ -9,16 +9,16 @@ import cartesianHusserlianPdf from './On Cartesian and Husserlian Methods for Fi
 
 function Layout({ children }: { children: React.ReactNode }) {
   return (
-    <div className="font-lora min-h-screen flex flex-col m-0 p-0">
-      <header className="bg-[#ee9a40] text-black p-4 text-center border-b border-black font-avenir">
-        <h1 className="text-3xl font-bold m-0">Lucas Firas Kayssi</h1>
+    <div className="font-figtree bg-[#f6f4ef] min-h-screen flex flex-col m-0 p-0">
+      <header className="bg-[#ee9a40] text-black p-4 text-center border-b border-black font-lora">
+        <h1 className="text-3xl font-medium m-0">Lucas Firas Kayssi</h1>
       </header>
       <nav className="bg-[#9ea696] p-2 text-center border-b border-black font-avenir">
         <NavLink to="/about" className={({ isActive }) => `mx-4 no-underline hover:underline ${isActive ? 'text-white' : 'text-black'}`}>About</NavLink>
         <NavLink to="/research" className={({ isActive }) => `mx-4 no-underline hover:underline ${isActive ? 'text-white' : 'text-black'}`}>Research</NavLink>
         <NavLink to="/teaching" className={({ isActive }) => `mx-4 no-underline hover:underline ${isActive ? 'text-white' : 'text-black'}`}>Teaching</NavLink>
       </nav>
-      <main className="flex-grow p-8">
+      <main className="flex-grow p-8 text-[17px]">
         {children}
       </main>
     </div>
@@ -29,7 +29,7 @@ function About() {
   return (
     <div className="flex justify-between items-start">
       <div className="w-[60%] pr-8">
-        <h2 className="text-2xl font-bold mb-4">About</h2>
+        <h2 className="text-2xl font-medium mb-4 font-avenir">About</h2>
         <p className="leading-relaxed mb-4">
           I am a Ph.D. candidate in Philosophy at York University in Toronto. I hold a Master's in Philosophy from McMaster University and a double major in Economics and Philosophy from Western University.
         </p>
@@ -50,10 +50,10 @@ function About() {
           className="w-[533px] max-w-full h-auto rounded-lg mb-4"
           referrerPolicy="no-referrer"
         />
-        <p className="leading-relaxed mb-2 text-lg">
+        <p className="leading-relaxed mb-2 text-[19px]">
           Email: <a href="mailto:lfkayssi@yorku.ca" className="text-blue-600 hover:underline">lfkayssi@yorku.ca</a>
         </p>
-        <p className="leading-relaxed text-lg">
+        <p className="leading-relaxed text-[19px]">
           <a 
             href={cvPdf} 
             target="_blank" 
@@ -84,10 +84,25 @@ function Research() {
     },
   ];
 
+  const otherWork = [
+    {
+      title: 'On Cartesian and Husserlian Methods for First Philosophy',
+      url: cartesianHusserlianPdf,
+      note: '(opens in new tab)',
+    },
+  ];
+
   return (
     <div className="max-w-2xl mx-auto space-y-10">
       <section>
-        <h2 className="text-2xl font-bold mb-4 text-center">Publications</h2>
+        <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Research Interests</h2>
+        <p className="leading-relaxed text-neutral-800 border-t border-neutral-300 pt-5">
+          I'm generally interested in the philosophy of mind. Specifically, problems relating to other minds and social cognition. For my dissertation, I'm investigating whether there are any conditions under which other minds could be said to be perceived rather than inferred, which is the mainstream view.
+        </p>
+      </section>
+
+      <section>
+        <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Publications</h2>
         <ul className="space-y-5 border-t border-neutral-300 pt-5">
           {articles.map((article) => (
             <li key={article.url} className="leading-snug">
@@ -95,16 +110,16 @@ function Research() {
                 href={article.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-block text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
+                className="inline-block font-lora text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
               >
                 {article.title}
               </a>
               {article.coauthors && (
-                <p className="text-sm text-neutral-700 mt-0.5">
+                <p className="text-[15px] text-neutral-700 mt-0.5">
                   (with {article.coauthors})
                 </p>
               )}
-              <p className="text-base text-neutral-700 mt-0.5">
+              <p className="text-[17px] text-neutral-700 mt-0.5">
                 <em className="italic">{article.journal}</em>
               </p>
             </li>
@@ -113,21 +128,26 @@ function Research() {
       </section>
 
       <section>
-        <h2 className="text-2xl font-bold mb-4 text-center">Other Work</h2>
+        <h2 className="text-2xl font-medium mb-4 text-center font-avenir">Other Work</h2>
         <ul className="space-y-5 border-t border-neutral-300 pt-5">
-          <li className="leading-snug">
-            <a
-              href={cartesianHusserlianPdf}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
-            >
-              On Cartesian and Husserlian Methods for First Philosophy
-            </a>{' '}
-            <span className="text-lg text-neutral-700">
-              (opens in new tab)
-            </span>
-          </li>
+          {otherWork.map((work) => (
+            <li key={work.url} className="leading-snug">
+              <a
+                href={work.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-lora text-lg font-medium text-blue-700 hover:text-blue-900 hover:underline"
+              >
+                {work.title}
+              </a>
+              {work.note && (
+                <>
+                  {' '}
+                  <span className="text-lg text-neutral-700">{work.note}</span>
+                </>
+              )}
+            </li>
+          ))}
         </ul>
       </section>
     </div>
@@ -137,8 +157,8 @@ function Research() {
 function Teaching() {
   return (
     <div className="max-w-3xl mx-auto">
-      <h2 className="text-2xl font-bold mb-6 text-center">Teaching Assistantships</h2>
-      <ul className="list-disc pl-6 space-y-3 text-lg leading-relaxed">
+      <h2 className="text-2xl font-medium mb-6 text-center font-avenir">Teaching Assistantships</h2>
+      <ul className="list-disc pl-6 space-y-3 text-[19px] leading-relaxed">
         <li><strong>2CT3 Critical Thinking</strong> (philosophy department), Fall 2023</li>
         <li><strong>1BB3 Argumentation</strong> (philosophy department), Winter 2024</li>
         <li><strong>1F03 Meaning in Life</strong> (philosophy department), Fall 2024</li>
